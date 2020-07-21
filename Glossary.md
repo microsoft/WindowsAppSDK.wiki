@@ -1,4 +1,4 @@
-This glossary will be updated weekly.
+Welcome to the Project Reunion Glossary. This page will be updated weekly.
 
 # Polyfill 
 Used in this repository, a polyfill is when an interface provides a substitute implementation when the desired implementation is not present. For example – assume Project Reunion wants to expose Muffin objects that are first present in Windows 10 RS5 as a platform feature; when Project Reunion app is installed on Windows 10 RS3, Project Reunion provides its own implementation of the Muffin functionality which is close enough.
