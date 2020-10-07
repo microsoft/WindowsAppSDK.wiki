@@ -22,3 +22,13 @@ The Xlang open source project is building three language projections:  [C++ WinR
 
 # UWP
 Referenced throughout this repo, the term "UWP" references a Universal Windows Platform App - an app running inside an app container, at a lower privilege level, with package identity, delivered via an MSIX. This app's lifecycle from activation through termination is controlled by the platform for best power and resource usage. Its access to the user's resources are gated by a Request model so the user is in control. Windows and views created by the app are positioned by the OS shell. Its UX is either drawn using XAML or Composition objects or a framework that produces XAML or Composition objects.
+
+# Framework Packages
+Framework packages are ways for apps to share code from a common source, rather than 
+carrying it with themselves. Apps just need to reference the framework package in their 
+manifest.
+A user's device needs only to carry one Project Reunion Framework package and many apps can 
+reference it. Framework packages are updated faster than apps are e.g. When WinUI ships a 
+new version of their framework package all three apps magically get the new version without 
+themselves having to update (or know how to update some shared copy.) 
+This is much better for security & reliability fixes as well.
