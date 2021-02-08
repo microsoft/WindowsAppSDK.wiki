@@ -24,11 +24,6 @@ The Xlang open source project is building three language projections:  [C++ WinR
 Referenced throughout this repo, the term "UWP" references a Universal Windows Platform App - an app running inside an app container, at a lower privilege level, with package identity, delivered via an MSIX. This app's lifecycle from activation through termination is controlled by the platform for best power and resource usage. Its access to the user's resources are gated by a Request model so the user is in control. Windows and views created by the app are positioned by the OS shell. Its UX is either drawn using XAML or Composition objects or a framework that produces XAML or Composition objects.
 
 # Framework Packages
-Framework packages are ways for apps to share code from a common source, rather than 
-carrying it with themselves. Apps just need to reference the framework package in their 
-manifest.
-A user's device needs only to carry one Project Reunion Framework package and many apps can 
-reference it. Framework packages are updated faster than apps are e.g. When WinUI ships a 
-new version of their framework package all three apps magically get the new version without 
-themselves having to update (or know how to update some shared copy.) 
-This is much better for security & reliability fixes as well.
+Framework packages are ways for apps to share code from a common source, rather than carrying it with themselves. Apps just need to reference the framework package in their manifest. A user's device needs only to carry one Project Reunion Framework package and many apps can reference it. Framework packages are updated faster than apps are e.g. When WinUI ships a new version of their framework package all three apps magically get the new version without themselves having to update (or know how to update some shared copy.) This is much better for security & reliability fixes as well.
+
+The code in a framework package is treated as if it were included in the application package. The framework package can carry DLL's and API definitions (COM & WinRT registrations) but it does not assert any capabilities or privileges. Since it runs in the context of the application, it inherits the capabilities and restrictions of the application that loaded it. When an application references a framework package, the loader will search the framework package as part of the loader's normal search order. Framework packages can also carry their own resources and MRT will discover those resources. Since resources in a framework package share identifier namespace with the application, a convention is to include the framework package name as part of the resource name.
